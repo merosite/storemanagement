@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Urlabari Multiple Campus – Store Management</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--bg:#f3f5f4;--sf:#fff;--ink:#14251f;--mut:#5d6d66;--line:#dfe5e2;--brand:#0e5c4a;--onb:#fff;--soft:#e8f2ee;--nav:#0f2a24;--navt:#b7cfc7;--warn:#a6560a;--warnbg:#fdf1de;--bad:#b42318;--badbg:#fdecea;--ok:#0e6b3f;--okbg:#e3f4ea;--sh:0 1px 2px rgba(16,40,32,.06),0 4px 14px rgba(16,40,32,.05);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0c1412;--sf:#14201c;--ink:#e6efeb;--mut:#93a49c;--line:#26352f;--brand:#3fb894;--onb:#06201a;--soft:#173229;--nav:#09100e;--navt:#8fb0a5;--warn:#f0a54a;--warnbg:#2e2210;--bad:#f28c82;--badbg:#321816;--ok:#6fd49c;--okbg:#12301f;--sh:none;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0c1412;--sf:#14201c;--ink:#e6efeb;--mut:#93a49c;--line:#26352f;--brand:#3fb894;--onb:#06201a;--soft:#173229;--nav:#09100e;--navt:#8fb0a5;--warn:#f0a54a;--warnbg:#2e2210;--bad:#f28c82;--badbg:#321816;--ok:#6fd49c;--okbg:#12301f;--sh:none;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 14px/1.5 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;min-height:100vh}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+aside{width:244px;background:var(--nav);color:var(--navt);padding:22px 14px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh;flex-shrink:0}
+.brand{display:flex;gap:11px;align-items:center;padding:0 8px 22px;color:#fff}
+.logo{width:40px;height:40px;border-radius:10px;background:#e9b44c;color:#0f2a24;display:grid;place-items:center;font-weight:800;font-size:20px}
+.brand b{display:block;font-size:15px;line-height:1.2}.brand small{color:var(--navt);font-size:12px}
+.nav{display:flex;flex-direction:column;gap:3px}
+.nav button{background:none;border:0;color:inherit;text-align:left;padding:10px 12px;border-radius:8px;cursor:pointer;font-weight:600;display:flex;justify-content:space-between}
+.nav button:hover{background:rgba(255,255,255,.07)}
+.nav button.on{background:rgba(255,255,255,.13);color:#fff}
+.nav i{font-style:normal;font-size:11px;background:#e9b44c;color:#0f2a24;border-radius:99px;padding:0 7px;line-height:18px}
+.side-f{margin-top:auto;display:flex;flex-direction:column;gap:3px;border-top:1px solid rgba(255,255,255,.1);padding-top:12px}
+.side-f button{background:none;border:0;color:var(--navt);text-align:left;padding:7px 12px;cursor:pointer;border-radius:8px;font-size:13px}
+.side-f button:hover{background:rgba(255,255,255,.07)}
+main{flex:1;min-width:0;padding:28px 32px 60px;max-width:1280px}
+h1{font-size:24px;margin:0;letter-spacing:-.02em;font-weight:800}
+.sub{color:var(--mut);margin:2px 0 0}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.btn{background:var(--brand);color:var(--onb);border:0;border-radius:9px;padding:9px 16px;font-weight:700;cursor:pointer}
+.btn:hover{filter:brightness(1.1)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.ghost:hover{background:var(--soft)}
+.btn.danger{background:var(--bad);color:#fff}
+.sm{padding:4px 10px;font-size:12.5px;border-radius:7px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+input,select,textarea{background:var(--sf);border:1px solid var(--line);border-radius:9px;padding:9px 11px;width:100%}
+.tools input{max-width:300px}.tools select{width:auto}
+.card{background:var(--sf);border:1px solid var(--line);border-radius:14px;box-shadow:var(--sh)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:18px}
+.stat{padding:16px 18px}.stat span{color:var(--mut);font-size:13px}.stat b{display:block;font-size:30px;letter-spacing:-.03em;line-height:1.2}
+.stat.w b{color:var(--warn)}
+.two{display:grid;grid-template-columns:1.2fr 1fr;gap:16px}
+.pad{padding:18px 20px}.pad h3{margin:0 0 12px;font-size:15px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:left;color:var(--mut);font-weight:600;padding:11px 14px;border-bottom:1px solid var(--line);white-space:nowrap;background:var(--bg)}
+td{padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+td .nm{font-weight:700;display:block}td .sb{color:var(--mut);font-size:12px}
+.act{display:flex;gap:6px;justify-content:flex-end;white-space:nowrap}
+.tag{display:inline-block;padding:1px 9px;border-radius:99px;font-size:12px;font-weight:700;background:var(--soft);color:var(--brand)}
+.tag.w{background:var(--warnbg);color:var(--warn)}.tag.b{background:var(--badbg);color:var(--bad)}.tag.o{background:var(--okbg);color:var(--ok)}
+.empty{padding:36px;text-align:center;color:var(--mut)}
+.bar{display:grid;grid-template-columns:110px 1fr 34px;gap:10px;align-items:center;margin:9px 0;font-size:13px}
+.bar div{height:8px;border-radius:9px;background:var(--soft);overflow:hidden}.bar div i{display:block;height:100%;background:var(--brand);border-radius:9px}
+.li{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}.li:last-child{border:0}
+.sg{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.sc{padding:20px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px}
+.av{width:84px;height:84px;border-radius:50%;object-fit:cover;background:var(--soft);color:var(--brand);display:grid;place-items:center;font-weight:800;font-size:28px;margin-bottom:8px;border:3px solid var(--sf);box-shadow:0 0 0 1px var(--line)}
+.av.s{width:34px;height:34px;font-size:13px;border-width:0;margin:0;display:inline-grid}
+.sc .nm{font-weight:800;font-size:16px}.sc .sb{color:var(--mut);font-size:13px}
+.sc .act{margin-top:12px}
+.ov{position:fixed;inset:0;background:rgba(5,15,12,.55);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
+.md{background:var(--sf);border-radius:16px;padding:24px;width:100%;max-width:560px;max-height:92vh;overflow:auto;border:1px solid var(--line)}
+.md h2{margin:0 0 16px;font-size:19px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.grid .full{grid-column:1/-1}
+label{font-size:12.5px;font-weight:700;color:var(--mut);display:block;margin-bottom:4px}
+.acts{display:flex;justify-content:flex-end;gap:10px;margin-top:18px}
+.err{color:var(--bad);font-weight:600;margin-top:12px;min-height:0}
+.pp{display:flex;align-items:center;gap:14px}
+#toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;font-weight:600;z-index:99;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.on{opacity:1}
+@media(max-width:860px){
+body{flex-direction:column}
+aside{width:100%;height:auto;position:sticky;top:0;z-index:20;flex-direction:row;align-items:center;padding:8px 10px;overflow-x:auto;gap:8px}
+.brand{padding:0 8px 0 0}.brand small,.side-f{display:none}
+.nav{flex-direction:row}.nav button{white-space:nowrap;padding:8px 11px}
+main{padding:18px 14px 50px}.two{grid-template-columns:1fr}.grid{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{aside,.tools,.act,.btn{display:none!important}main{padding:0}}
+</style>
+</head>
+<body>
+<aside>
+  <div class="brand"><div class="logo">U</div><div><b>Urlabari Multiple Campus</b><small>Store Management</small></div></div>
+  <nav class="nav" id="nav"></nav>
+  <div class="side-f">
+    <button data-act="export">Download backup</button>
+    <button data-act="import">Restore backup</button>
+    <button data-act="theme">Switch light / dark</button>
+  </div>
+</aside>
+<main id="main"></main>
+<div id="toast"></div>
+<input type="file" id="imp" accept=".json" hidden>
+<script>
+const K='urlabari-store-v1';
+const CATS=['Electronics','Electricals','Computer & IT','Stationery','Furniture','Laboratory','Sports','Cleaning','Other'];
+const UNITS=['Piece','Set','Box','Packet','Dozen','Pair','Ream','Roll','Bottle','Kg','Litre','Meter','Carton'];
+const KINDS=['Non-disposable','Disposable'];
+const REASONS=['Damaged beyond repair','Obsolete','Expired','Lost','Auctioned','Donated','Other'];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,9);
+const today=()=>new Date().toISOString().slice(0,10);
+const ini=n=>n.split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase();
+let view='dash',q={s:'',c:'',k:'',st:''},db=load(),photo='';
+
+function seed(){
+  const p=(name,code,cat,kind,unit,qty,min,price,loc,sup)=>({id:uid(),name,code,cat,kind,unit,qty,min,price,loc,sup,note:''});
+  return{
+    products:[
+      p('LED Projector','EL-001','Electronics','Non-disposable','Piece',4,1,52000,'Store Room A','Himalaya Traders'),
+      p('Desktop Computer','IT-014','Computer & IT','Non-disposable','Set',12,3,68000,'Store Room A','Everest Computers'),
+      p('LED Tube Light 20W','EC-120','Electricals','Disposable','Piece',46,20,450,'Store Room B','Koshi Electricals'),
+      p('Extension Board 5m','EC-131','Electricals','Non-disposable','Piece',9,5,900,'Store Room B','Koshi Electricals'),
+      p('A4 Paper','ST-003','Stationery','Disposable','Ream',18,25,620,'Store Room C','Biratnagar Stationers'),
+      p('Whiteboard Marker','ST-009','Stationery','Disposable','Box',6,10,360,'Store Room C','Biratnagar Stationers'),
+      p('Printer Cartridge','IT-027','Computer & IT','Disposable','Piece',3,4,3800,'Store Room A','Everest Computers'),
+      p('Microscope','LB-002','Laboratory','Non-disposable','Piece',7,2,24000,'Science Lab','Sci-Med Nepal')
+    ],
+    staff:[
+      {id:uid(),name:'Ram Prasad Adhikari',eid:'UMC-001',dept:'Administration',pos:'Campus Chief',phone:'9800000001',email:'ram@urlabari.edu.np',photo:''},
+      {id:uid(),name:'Sita Karki',eid:'UMC-014',dept:'Management',pos:'Lecturer',phone:'9800000002',email:'sita@urlabari.edu.np',photo:''},
+      {id:uid(),name:'Hari Bahadur Rai',eid:'UMC-022',dept:'Science',pos:'Lab Assistant',phone:'9800000003',email:'hari@urlabari.edu.np',photo:''}
+    ],issues:[],disposals:[]};
+}
+function load(){try{const d=JSON.parse(localStorage.getItem(K));if(d&&d.products)return d}catch(e){}return seed()}
+function save(){try{localStorage.setItem(K,JSON.stringify(db))}catch(e){toast('Could not save – storage is full. Download a backup.')}}
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t.t);t.t=setTimeout(()=>t.classList.remove('on'),2400)}
+const P=id=>db.products.find(x=>x.id==id), S=id=>db.staff.find(x=>x.id==id);
+const lowOf=p=>p.qty<=p.min;
+const av=(s,sm)=>s.photo?`<img class="av ${sm?'s':''}" src="${s.photo}" alt="${esc(s.name)}">`:`<div class="av ${sm?'s':''}">${esc(ini(s.name))}</div>`;
+
+/* ---------- modal helpers ---------- */
+function modal(h){closeModal();const o=document.createElement('div');o.className='ov';o.id='ov';o.innerHTML=`<div class="md" role="dialog" aria-modal="true">${h}</div>`;o.addEventListener('mousedown',e=>{if(e.target===o)closeModal()});document.body.appendChild(o)}
+function closeModal(){const o=$('#ov');if(o)o.remove()}
+function ask(msg,fn,btn='Delete'){modal(`<h2>Are you sure?</h2><p>${msg}</p><div class="acts"><button class="btn ghost" data-act="close">Cancel</button><button class="btn danger" id="yes">${btn}</button></div>`);$('#yes').onclick=()=>{closeModal();fn()}}
+function form(title,fields,v,onSave,btn='Save'){
+  photo=v.photo||'';
+  const body=fields.map(f=>{
+    const val=v[f.k]??f.def??'';let inp;
+    if(f.t==='select')inp=`<select id="f_${f.k}">${f.o.map(o=>{const[a,b]=Array.isArray(o)?o:[o,o];return`<option value="${esc(a)}" ${a==val?'selected':''}>${esc(b)}</option>`}).join('')}</select>`;
+    else if(f.t==='photo')inp=`<div class="pp"><div id="pv">${v.name?av({name:v.name,photo:photo}):'<div class="av">+</div>'}</div><div><input type="file" id="f_photo" accept="image/*"><div class="sb" style="color:var(--mut);font-size:12px;margin-top:4px">JPG or PNG. Resized automatically.</div></div></div>`;
+    else if(f.t==='area')inp=`<textarea id="f_${f.k}" rows="2">${esc(val)}</textarea>`;
+    else inp=`<input id="f_${f.k}" type="${f.t||'text'}" value="${esc(val)}" ${f.t==='number'?'min="0" step="any"':''}>`;
+    return`<div class="${f.full?'full':''}"><label for="f_${f.k}">${f.l}${f.r?' *':''}</label>${inp}</div>`}).join('');
+  modal(`<h2>${title}</h2><div class="grid">${body}</div><div class="err" id="err"></div><div class="acts"><button class="btn ghost" data-act="close">Cancel</button><button class="btn" id="ok">${btn}</button></div>`);
+  const pf=$('#f_photo');
+  if(pf)pf.onchange=()=>{const file=pf.files[0];if(!file)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),s=Math.min(im.width,im.height),n=240;c.width=c.height=n;c.getContext('2d').drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,n,n);photo=c.toDataURL('image/jpeg',.8);$('#pv').innerHTML=`<img class="av" src="${photo}" alt="Preview">`};im.src=r.result};r.readAsDataURL(file)};
+  $('#ok').onclick=()=>{
+    const out={};
+    for(const f of fields){if(f.t==='photo'){out.photo=photo;continue}
+      const x=$('#f_'+f.k).value.trim();
+      if(f.r&&!x){$('#err').textContent=`Enter ${f.l.toLowerCase()}.`;return}
+      out[f.k]=f.t==='number'?(+x||0):x}
+    const e=onSave(out);if(e){$('#err').textContent=e}else closeModal();
+  };
+}
+
+/* ---------- product actions ---------- */
+const pFields=()=>[
+  {k:'name',l:'Item name',r:1,full:1},{k:'code',l:'Item code',r:1},{k:'cat',l:'Category',t:'select',o:CATS},
+  {k:'kind',l:'Type',t:'select',o:KINDS},{k:'unit',l:'Unit',t:'select',o:UNITS},
+  {k:'qty',l:'Quantity in stock',t:'number',r:1},{k:'min',l:'Low-stock alert at',t:'number',def:1},
+  {k:'price',l:'Unit price (Rs.)',t:'number',def:0},{k:'loc',l:'Storage location'},{k:'sup',l:'Supplier',full:1},{k:'note',l:'Notes',t:'area',full:1}];
+function addProduct(){form('Add item',pFields(),{cat:'Electronics',kind:'Non-disposable',unit:'Piece'},v=>{
+  if(db.products.some(p=>p.code.toLowerCase()===v.code.toLowerCase()))return'This item code already exists.';
+  db.products.push({id:uid(),...v});save();render();toast('Item added')})}
+function editProduct(id){const p=P(id);form('Edit item',pFields(),p,v=>{
+  if(db.products.some(x=>x.id!==id&&x.code.toLowerCase()===v.code.toLowerCase()))return'This item code already exists.';
+  Object.assign(p,v);save();render();toast('Item updated')},'Save changes')}
+function delProduct(id){const p=P(id);ask(`Delete <b>${esc(p.name)}</b> from the store? Past issue and disposal records stay in the history.`,()=>{db.products=db.products.filter(x=>x.id!==id);save();render();toast('Item deleted')})}
+function stockIn(id){const p=P(id);form(`Add stock – ${esc(p.name)}`,[{k:'n',l:`Quantity received (${p.unit})`,t:'number',r:1,full:1}],{},v=>{if(v.n<=0)return'Quantity must be more than 0.';p.qty+=v.n;save();render();toast('Stock updated')},'Add stock')}
+
+/* ---------- issue / return / dispose ---------- */
+function issueItem(pid){
+  const av_=db.products.filter(p=>p.qty>0);
+  if(!av_.length)return toast('No items in stock to issue.');
+  if(!db.staff.length)return toast('Add a staff member first.');
+  form('Issue item',[
+    {k:'pid',l:'Item',t:'select',o:av_.map(p=>[p.id,`${p.name} (${p.qty} ${p.unit} left)`]),full:1,def:pid},
+    {k:'sid',l:'Issue to (staff)',t:'select',o:db.staff.map(s=>[s.id,`${s.name} – ${s.dept}`]),full:1},
+    {k:'qty',l:'Quantity',t:'number',r:1,def:1},{k:'date',l:'Date',t:'date',def:today()},
+    {k:'purpose',l:'Purpose / room',full:1}],{pid},v=>{
+    const p=P(v.pid),s=S(v.sid);
+    if(v.qty<=0)return'Quantity must be more than 0.';
+    if(v.qty>p.qty)return`Only ${p.qty} ${p.unit} in stock.`;
+    p.qty-=v.qty;
+    db.issues.unshift({id:uid(),pid:p.id,pname:p.name,unit:p.unit,kind:p.kind,sid:s.id,sname:s.name,qty:v.qty,date:v.date,purpose:v.purpose,returned:false});
+    save();render();toast('Item issued')},'Issue item')}
+function returnItem(id){const i=db.issues.find(x=>x.id===id);ask(`Mark ${i.qty} ${esc(i.unit)} of <b>${esc(i.pname)}</b> as returned by ${esc(i.sname)}?`,()=>{const p=P(i.pid);if(p)p.qty+=i.qty;i.returned=true;i.rdate=today();save();render();toast('Returned to store')},'Mark returned')}
+function delIssue(id){const i=db.issues.find(x=>x.id===id);ask('Delete this issue record? If the item was not returned or consumed, stock is restored.',()=>{const p=P(i.pid);if(p&&!i.returned)p.qty+=i.qty;db.issues=db.issues.filter(x=>x.id!==id);save();render();toast('Record deleted')})}
+function disposeItem(pid){
+  const av_=db.products.filter(p=>p.qty>0);
+  if(!av_.length)return toast('No items in stock to dispose.');
+  form('Dispose item',[
+    {k:'pid',l:'Item',t:'select',o:av_.map(p=>[p.id,`${p.name} (${p.qty} ${p.unit})`]),full:1,def:pid},
+    {k:'qty',l:'Quantity',t:'number',r:1,def:1},{k:'date',l:'Date',t:'date',def:today()},
+    {k:'reason',l:'Reason',t:'select',o:REASONS,full:1},{k:'note',l:'Remarks',t:'area',full:1}],{pid},v=>{
+    const p=P(v.pid);
+    if(v.qty<=0)return'Quantity must be more than 0.';
+    if(v.qty>p.qty)return`Only ${p.qty} ${p.unit} in stock.`;
+    p.qty-=v.qty;
+    db.disposals.unshift({id:uid(),pid:p.id,pname:p.name,unit:p.unit,kind:p.kind,cat:p.cat,qty:v.qty,date:v.date,reason:v.reason,note:v.note});
+    save();render();toast('Disposal recorded')},'Record disposal')}
+function delDisposal(id){const d=db.disposals.find(x=>x.id===id);ask('Delete this disposal record? The quantity goes back into stock.',()=>{const p=P(d.pid);if(p)p.qty+=d.qty;db.disposals=db.disposals.filter(x=>x.id!==id);save();render();toast('Record deleted')})}
+
+/* ---------- staff ---------- */
+const sFields=()=>[{k:'photo',l:'Profile photo',t:'photo',full:1},{k:'name',l:'Full name',r:1,full:1},{k:'eid',l:'Staff ID',r:1},{k:'pos',l:'Position'},{k:'dept',l:'Department',r:1},{k:'phone',l:'Phone'},{k:'email',l:'Email',t:'email',full:1}];
+function addStaff(){form('Add staff',sFields(),{},v=>{if(db.staff.some(s=>s.eid.toLowerCase()===v.eid.toLowerCase()))return'This staff ID already exists.';db.staff.push({id:uid(),...v});save();render();toast('Staff added')})}
+function editStaff(id){const s=S(id);form('Edit staff',sFields(),s,v=>{if(db.staff.some(x=>x.id!==id&&x.eid.toLowerCase()===v.eid.toLowerCase()))return'This staff ID already exists.';Object.assign(s,v);save();render();toast('Staff updated')},'Save changes')}
+function delStaff(id){const s=S(id);const held=db.issues.filter(i=>i.sid===id&&i.kind==='Non-disposable'&&!i.returned).length;ask(`Remove <b>${esc(s.name)}</b>?${held?` They still hold ${held} unreturned item(s).`:''}`,()=>{db.staff=db.staff.filter(x=>x.id!==id);save();render();toast('Staff removed')},'Remove')}
+function viewStaff(id){const s=S(id),rows=db.issues.filter(i=>i.sid===id);
+  modal(`<div style="text-align:center">${av(s)}<h2 style="margin:0">${esc(s.name)}</h2><div class="sub">${esc(s.pos||'')}${s.pos&&s.dept?' · ':''}${esc(s.dept)}</div></div>
+  <div class="grid" style="margin:16px 0"><div><label>Staff ID</label>${esc(s.eid)}</div><div><label>Phone</label>${esc(s.phone||'–')}</div><div class="full"><label>Email</label>${esc(s.email||'–')}</div></div>
+  <h3 style="font-size:15px;margin:0 0 6px">Items issued</h3>${rows.length?rows.map(i=>`<div class="li"><span><b>${esc(i.pname)}</b> × ${i.qty} ${esc(i.unit)}<br><span class="sub">${esc(i.date)}${i.purpose?' · '+esc(i.purpose):''}</span></span>${stTag(i)}</div>`).join(''):'<div class="empty">No items issued yet.</div>'}
+  <div class="acts"><button class="btn ghost" data-act="close">Close</button></div>`)}
+
+/* ---------- views ---------- */
+const stTag=i=>i.kind==='Disposable'?'<span class="tag">Consumed</span>':i.returned?'<span class="tag o">Returned</span>':'<span class="tag w">With staff</span>';
+const kTag=k=>`<span class="tag ${k==='Disposable'?'w':''}">${k}</span>`;
+const hd=(t,s,b)=>`<div class="head"><div><h1>${t}</h1><p class="sub">${s}</p></div><div class="tools" style="margin:0">${b||''}</div></div>`;
+const match=(...a)=>a.join(' ').toLowerCase().includes(q.s.toLowerCase());
+
+function vDash(){
+  const low=db.products.filter(lowOf),pend=db.issues.filter(i=>i.kind==='Non-disposable'&&!i.returned).length;
+  const val=db.products.reduce((a,p)=>a+p.qty*p.price,0);
+  const max=Math.max(1,...CATS.map(c=>db.products.filter(p=>p.cat===c).length));
+  const act=[...db.issues.map(i=>({d:i.date,t:`<b>${esc(i.pname)}</b> × ${i.qty} issued to ${esc(i.sname)}`,g:'Issue'})),...db.disposals.map(i=>({d:i.date,t:`<b>${esc(i.pname)}</b> × ${i.qty} disposed (${esc(i.reason)})`,g:'Disposal'}))].sort((a,b)=>b.d.localeCompare(a.d)).slice(0,6);
+  return hd('Dashboard','Overview of the campus store',`<button class="btn ghost" data-act="issue">Issue item</button><button class="btn" data-act="addp">Add item</button>`)+
+  `<div class="stats"><div class="card stat"><span>Item types</span><b>${db.products.length}</b></div><div class="card stat"><span>Stock value (Rs.)</span><b>${val.toLocaleString('en-IN')}</b></div><div class="card stat"><span>With staff, not returned</span><b>${pend}</b></div><div class="card stat ${low.length?'w':''}"><span>Low stock items</span><b>${low.length}</b></div><div class="card stat"><span>Staff members</span><b>${db.staff.length}</b></div></div>
+  <div class="two"><div class="card pad"><h3>Needs restocking</h3>${low.length?low.map(p=>`<div class="li"><span><b>${esc(p.name)}</b><br><span class="sub">${esc(p.code)} · ${esc(p.loc||'No location')}</span></span><span><span class="tag b">${p.qty} ${esc(p.unit)} left</span> <button class="btn ghost sm" data-act="stockin" data-id="${p.id}">Add stock</button></span></div>`).join(''):'<div class="empty">All items are above their alert level.</div>'}
+  <h3 style="margin-top:22px">Recent activity</h3>${act.length?act.map(a=>`<div class="li"><span>${a.t}</span><span class="sub">${esc(a.d)}</span></div>`).join(''):'<div class="empty">Issues and disposals will appear here.</div>'}</div>
+  <div class="card pad"><h3>Items by category</h3>${CATS.map(c=>{const n=db.products.filter(p=>p.cat===c).length;return`<div class="bar"><span>${c}</span><div><i style="width:${n/max*100}%"></i></div><b>${n}</b></div>`}).join('')}</div></div>`}
+
+function vInv(){
+  const r=db.products.filter(p=>match(p.name,p.code,p.sup,p.loc)&&(!q.c||p.cat===q.c)&&(!q.k||p.kind===q.k));
+  return hd('Inventory','All products, units and stock levels',`<button class="btn ghost" data-act="csv">Export CSV</button><button class="btn" data-act="addp">Add item</button>`)+
+  `<div class="tools"><input id="s" placeholder="Search name, code, supplier" value="${esc(q.s)}" aria-label="Search"><select id="fc"><option value="">All categories</option>${CATS.map(c=>`<option ${q.c===c?'selected':''}>${c}</option>`).join('')}</select><select id="fk"><option value="">All types</option>${KINDS.map(c=>`<option ${q.k===c?'selected':''}>${c}</option>`).join('')}</select></div>
+  <div class="card tw">${r.length?`<table><thead><tr><th>Item</th><th>Category</th><th>Type</th><th>In stock</th><th>Unit price</th><th>Location</th><th></th></tr></thead><tbody>${r.map(p=>`<tr><td><span class="nm">${esc(p.name)}</span><span class="sb">${esc(p.code)}${p.sup?' · '+esc(p.sup):''}</span></td><td>${esc(p.cat)}</td><td>${kTag(p.kind)}</td><td><b>${p.qty}</b> ${esc(p.unit)} ${lowOf(p)?'<span class="tag b">Low</span>':''}</td><td>Rs. ${p.price.toLocaleString('en-IN')}</td><td>${esc(p.loc||'–')}</td><td><div class="act"><button class="btn sm" data-act="issue" data-id="${p.id}">Issue</button><button class="btn ghost sm" data-act="stockin" data-id="${p.id}">+ Stock</button><button class="btn ghost sm" data-act="dispose" data-id="${p.id}">Dispose</button><button class="btn ghost sm" data-act="editp" data-id="${p.id}">Edit</button><button class="btn ghost sm" data-act="delp" data-id="${p.id}">Delete</button></div></td></tr>`).join('')}</tbody></table>`:'<div class="empty">No items match. Add an item or clear the filters.</div>'}</div>`}
+
+function vIssue(){
+  const r=db.issues.filter(i=>match(i.pname,i.sname,i.purpose)&&(!q.st||(q.st==='out'?i.kind==='Non-disposable'&&!i.returned:q.st==='ret'?i.returned:i.kind==='Disposable')));
+  return hd('Issue & return','Items given to staff and departments',`<button class="btn" data-act="issue">Issue item</button>`)+
+  `<div class="tools"><input id="s" placeholder="Search item, staff, purpose" value="${esc(q.s)}" aria-label="Search"><select id="fst"><option value="">All records</option><option value="out" ${q.st==='out'?'selected':''}>With staff</option><option value="ret" ${q.st==='ret'?'selected':''}>Returned</option><option value="con" ${q.st==='con'?'selected':''}>Consumed</option></select></div>
+  <div class="card tw">${r.length?`<table><thead><tr><th>Date</th><th>Item</th><th>Qty</th><th>Issued to</th><th>Purpose</th><th>Status</th><th></th></tr></thead><tbody>${r.map(i=>`<tr><td>${esc(i.date)}</td><td><span class="nm">${esc(i.pname)}</span>${kTag(i.kind)}</td><td>${i.qty} ${esc(i.unit)}</td><td>${esc(i.sname)}</td><td>${esc(i.purpose||'–')}</td><td>${stTag(i)}</td><td><div class="act">${i.kind==='Non-disposable'&&!i.returned?`<button class="btn sm" data-act="ret" data-id="${i.id}">Return</button>`:''}<button class="btn ghost sm" data-act="deli" data-id="${i.id}">Delete</button></div></td></tr>`).join('')}</tbody></table>`:'<div class="empty">No issue records yet. Use “Issue item” to hand an item to a staff member.</div>'}</div>`}
+
+function vDisp(){
+  const r=db.disposals.filter(d=>match(d.pname,d.reason,d.note));
+  return hd('Disposal','Items removed from the store',`<button class="btn" data-act="dispose">Dispose item</button>`)+
+  `<div class="tools"><input id="s" placeholder="Search item or reason" value="${esc(q.s)}" aria-label="Search"></div>
+  <div class="card tw">${r.length?`<table><thead><tr><th>Date</th><th>Item</th><th>Qty</th><th>Reason</th><th>Remarks</th><th></th></tr></thead><tbody>${r.map(d=>`<tr><td>${esc(d.date)}</td><td><span class="nm">${esc(d.pname)}</span>${kTag(d.kind)}</td><td>${d.qty} ${esc(d.unit)}</td><td><span class="tag b">${esc(d.reason)}</span></td><td>${esc(d.note||'–')}</td><td><div class="act"><button class="btn ghost sm" data-act="deld" data-id="${d.id}">Delete</button></div></td></tr>`).join('')}</tbody></table>`:'<div class="empty">No disposals recorded.</div>'}</div>`}
+
+function vStaff(){
+  const r=db.staff.filter(s=>match(s.name,s.eid,s.dept,s.pos));
+  return hd('Staff','Campus staff who receive store items',`<button class="btn" data-act="adds">Add staff</button>`)+
+  `<div class="tools"><input id="s" placeholder="Search name, ID, department" value="${esc(q.s)}" aria-label="Search"></div>
+  ${r.length?`<div class="sg">${r.map(s=>{const h=db.issues.filter(i=>i.sid===s.id&&i.kind==='Non-disposable'&&!i.returned).length;return`<div class="card sc">${av(s)}<span class="nm">${esc(s.name)}</span><span class="sb">${esc(s.pos||'Staff')} · ${esc(s.dept)}</span><span class="sb">ID ${esc(s.eid)}${s.phone?' · '+esc(s.phone):''}</span><span style="margin-top:6px">${h?`<span class="tag w">${h} item(s) held</span>`:'<span class="tag o">Nothing held</span>'}</span><div class="act"><button class="btn sm" data-act="views" data-id="${s.id}">Profile</button><button class="btn ghost sm" data-act="edits" data-id="${s.id}">Edit</button><button class="btn ghost sm" data-act="dels" data-id="${s.id}">Remove</button></div></div>`}).join('')}</div>`:'<div class="card empty">No staff found.</div>'}`}
+
+const VIEWS={dash:['Dashboard',vDash],inv:['Inventory',vInv],issue:['Issue & return',vIssue],disp:['Disposal',vDisp],staff:['Staff',vStaff]};
+function render(){
+  $('#main').innerHTML=VIEWS[view][1]();
+  const out=db.issues.filter(i=>i.kind==='Non-disposable'&&!i.returned).length,low=db.products.filter(lowOf).length;
+  $('#nav').innerHTML=Object.entries(VIEWS).map(([k,[n]])=>`<button data-view="${k}" class="${k===view?'on':''}">${n}${k==='inv'&&low?`<i>${low}</i>`:''}${k==='issue'&&out?`<i>${out}</i>`:''}</button>`).join('');
+  const s=$('#s');if(s)s.oninput=()=>{q.s=s.value;const p=s.selectionStart;render();const n=$('#s');n.focus();n.setSelectionRange(p,p)};
+  [['#fc','c'],['#fk','k'],['#fst','st']].forEach(([id,k])=>{const e=$(id);if(e)e.onchange=()=>{q[k]=e.value;render()}});
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{
+  const v=e.target.closest('[data-view]');if(v){view=v.dataset.view;q={s:'',c:'',k:'',st:''};render();window.scrollTo(0,0);return}
+  const a=e.target.closest('[data-act]');if(!a)return;const id=a.dataset.id;
+  ({close:closeModal,addp:addProduct,editp:()=>editProduct(id),delp:()=>delProduct(id),stockin:()=>stockIn(id),
+    issue:()=>issueItem(id),ret:()=>returnItem(id),deli:()=>delIssue(id),dispose:()=>disposeItem(id),deld:()=>delDisposal(id),
+    adds:addStaff,edits:()=>editStaff(id),dels:()=>delStaff(id),views:()=>viewStaff(id),csv:exportCsv,export:exportJson,
+    import:()=>$('#imp').click(),theme:()=>{const d=document.documentElement,dark=getComputedStyle(d).colorScheme==='dark';d.dataset.theme=dark?'light':'dark'}}[a.dataset.act]||(()=>{}))();
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+function dl(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click()}
+function exportJson(){dl(`urlabari-store-backup-${today()}.json`,JSON.stringify(db),'application/json');toast('Backup downloaded')}
+function exportCsv(){const c=v=>`"${String(v??'').replace(/"/g,'""')}"`;const rows=[['Code','Name','Category','Type','Unit','Stock','Alert level','Unit price','Location','Supplier'],...db.products.map(p=>[p.code,p.name,p.cat,p.kind,p.unit,p.qty,p.min,p.price,p.loc,p.sup])];dl(`urlabari-inventory-${today()}.csv`,rows.map(r=>r.map(c).join(',')).join('\n'),'text/csv')}
+$('#imp').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d.products||!d.staff)throw 0;ask('Restoring replaces all current data with the backup file.',()=>{db={issues:[],disposals:[],...d};save();render();toast('Backup restored')},'Restore')}catch(x){toast('That file is not a valid backup.')}};r.readAsText(f);e.target.value=''};
+render();
+</script>
+</body>
+</html>
